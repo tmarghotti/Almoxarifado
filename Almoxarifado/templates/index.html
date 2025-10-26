@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Ferramentas do Clã</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f1f8f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background-color: #c8e6c9;
+        }
+
+        footer {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+        .sem-item {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 18px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏕️Ferramentas</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Ver Ferramentas</a>
+            <a href="{{ url_for('cadastrar') }}">Cadastrar Nova</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Itens cadastrados</h2>
+        {% if ferramentas %}
+        <table>
+            <tr>
+                <th>Nome</th>
+                <th>Quantidade</th>
+                <th>Estado</th>
+            </tr>
+            {% for item in ferramentas %}
+            <tr>
+                <td>{{ item.nome }}</td>
+                <td>{{ item.quantidade }}</td>
+                <td>{{ item.estado }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p class="sem-item">Nenhuma ferramenta cadastrada ainda!</p>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>Feito pelo Claneiro: Tiago Marghotti 💚</p>
+    </footer>
+</body>
+</html>
